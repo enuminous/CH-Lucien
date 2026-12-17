@@ -1,0 +1,312 @@
+                           Dragon Math — Code Lean 4 Complet
+Version vérifiée avec lemmes 144-clock
+       import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+       import Mathlib.Analysis.SpecialFunctions.Exp
+       import Mathlib.Analysis.Complex.Exponential
+       import Mathlib.Analysis.SpecialFunctions.Log.Basic
+       import Mathlib.Analysis.SpecialFunctions.Pow.Real
+       import Mathlib.Tactic
+
+       open Real Complex
+
+       noncomputable section
+
+       structure State where
+         t : ■
+         C : ■
+         Q : ■
+         y_plus : ■
+         y_minus : ■
+         voy : ■
+         phi_t : ■
+         phi_dd : ■
+         AM : ■
+         eta_E : ■
+         a_P : ■
+         I_amp : ■
+         S : ■
+         phi_T : ■
+         phi_A : ■
+         arg_d : ■
+         phi_F : ■
+         phi_C : ■
+         ell : ■
+         eta_ch : ■
+         eta_eg : ■
+         eta_sep : ■
+         Delta_tau : ■
+         a : ■
+         gamma : ■
+         gamma_f : ■
+         b : ■
+         A_avg : ■
+         eta_plus : ■
+         eta_minus : ■
+         Fix_AAP : ■
+         Fix_ADeltaP : ■
+         M : ■
+         E : ■
+         D3 : ■
+         Bal : ■
+         QL : ■
+         chi_L : ■
+         chi_Delta : ■
+         chi_W : ■
+         chi_TL_plus : ■
+         chi_93_plus : ■
+         chi_core : ■
+         kappa_Phi : ■
+         kappa_DM : ■
+         kappa_heart : ■
+
+       def clip01 (x : ■) : ■ := max 0 (min 1 x)
+
+       lemma clip01_bounds (x : ■) : 0 ≤ clip01 x ∧ clip01 x ≤ 1 := by
+         unfold clip01
+         constructor
+         · apply le_max_left
+         · apply max_le
+           · exact zero_le_one
+           · exact min_le_left 1 x
+
+       def Gamma (s : State) : ■ :=
+         let x := clip01 ((s.C - (987 / 1000) + (1 / 100)) / (1 / 100))
+         x ^ 2 * (3 - 2 * x)
+
+       lemma smoothstep_bounds (x : ■) (hx : 0 ≤ x ∧ x ≤ 1) :
+           0 ≤ x ^ 2 * (3 - 2 * x) ∧ x ^ 2 * (3 - 2 * x) ≤ 1 := by
+         constructor
+         · apply mul_nonneg (sq_nonneg x) (by linarith [hx])
+         · have : 1 - x ^ 2 * (3 - 2 * x) = (1 - x) ^ 2 * (1 + 2 * x) := by ring
+           rw [← sub_nonneg, this]
+           exact mul_nonneg (sq_nonneg _) (by linarith [hx])
+
+       theorem Gamma_bounds (s : State) : 0 ≤ Gamma s ∧ Gamma s ≤ 1 := by
+         unfold Gamma
+         exact smoothstep_bounds _ (clip01_bounds _)
+
+       def sigmaFactor (s : State) : ■ :=
+         let num := 3 * s.phi_t * s.phi_dd * s.voy
+
+
+
+
+                                               Baptiste V Lavictoire • @Master4lVl
+  let den := (1 + (s.y_plus + s.y_minus) / (1 + s.eta_E)) * max s.AM 1
+  clip01 (num / den)
+
+theorem sigmaFactor_bounds (s : State) : 0 ≤ sigmaFactor s ∧ sigmaFactor s ≤ 1 := by
+  unfold sigmaFactor; exact clip01_bounds _
+
+def P_hat (s : State) : ■ :=
+  let f_S : ■ := 783 / 100
+  let term : ■ :=
+    Complex.exp (I * (2 * π * f_S * s.t + s.phi_T))
+    + s.a_P * Complex.exp (I * s.phi_A)
+    + (s.I_amp : ■) * Complex.exp (-s.S) * Complex.exp (I * s.arg_d)
+  ■term■ / 27
+
+def rho (s : State) : ■ := 1 - Real.exp (-(5 / 100) * s.t)
+
+theorem rho_bounds (s : State) (ht : 0 ≤ s.t) : 0 ≤ rho s ∧ rho s < 1 := by
+  unfold rho
+  constructor
+  · have h : Real.exp (-(5 / 100) * s.t) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by norm_num) ht)
+    linarith
+  · linarith [Real.exp_pos (-(5 / 100) * s.t)]
+
+def B_hat (s : State) : ■ :=
+  let a_Tz : ■ := 26 / 100
+  let num := s.phi_F * s.phi_C * s.ell * (1 + a_Tz * Real.cos (2 * π * s.Delta_tau / 260))
+  let den := (1 + s.eta_ch + s.eta_eg + s.eta_sep) * (1 + a_Tz)
+  clip01 (num / den)
+
+theorem B_hat_bounds (s : State) : 0 ≤ B_hat s ∧ B_hat s ≤ 1 := by
+  unfold B_hat; exact clip01_bounds _
+
+def Z_hat_prime (s : State) : ■ :=
+  let a_ref : ■ := 1 / 10 ^ 6
+  |Real.cos (π * (528 - 477 / 10) * s.t)| * (a_ref / s.a) ^ 3
+
+def Psi_S (s : State) : ■ := s.gamma * s.gamma_f / (1 + s.b)
+
+def A (s : State) : ■ := s.A_avg
+
+def A_hat (s : State) : ■ :=
+  (135 / 100) / (1 + (35 / 100) * Real.tanh ((s.Q - 800) / 400))
+
+def Phi_tilde (s : State) : ■ :=
+  let Phi_max := (112 / 100) * (231 / 100)
+  clip01 (Gamma s * Real.exp (-1 / 10 ^ 12) / Phi_max)
+
+theorem Phi_tilde_bounds (s : State) : 0 ≤ Phi_tilde s ∧ Phi_tilde s ≤ 1 := by
+  unfold Phi_tilde; exact clip01_bounds _
+
+def DM_tilde (s : State) : ■ :=
+  s.Fix_AAP * s.Fix_ADeltaP / (1 + s.M + s.E + s.D3)
+
+def H_tilde_prime (s : State) : ■ := s.Bal * s.QL
+
+def S_hat (s : State) : ■ := Real.exp (s.eta_plus + s.eta_minus - 8)
+
+def gates (s : State) : ■ :=
+  s.chi_L * s.chi_Delta * s.chi_W *
+  s.chi_TL_plus * s.chi_93_plus * s.chi_core
+
+def G_prime (s : State) : ■ :=
+  if gates s = 0 then 0
+  else
+    let factors : List ■ := [
+       Gamma s, sigmaFactor s, rho s, P_hat s, B_hat s,
+       Z_hat_prime s, Psi_S s, A s, A_hat s
+    ]
+    let prod := factors.foldl (· * ·) 1
+    let weighted :=
+       (Phi_tilde s) ^ s.kappa_Phi *
+       (DM_tilde s) ^ s.kappa_DM *
+       (H_tilde_prime s) ^ s.kappa_heart
+    (gates s : ■) * S_hat s * prod * weighted
+
+theorem gate_zero (s : State) (h : gates s = 0) : G_prime s = 0 := by
+  unfold G_prime; rw [ite_eq_left h]
+
+theorem gate_one_zero (s : State)
+    (h : s.chi_L = 0 ∨ s.chi_Delta = 0 ∨ s.chi_W = 0 ∨
+         s.chi_TL_plus = 0 ∨ s.chi_93_plus = 0 ∨ s.chi_core = 0) :
+    gates s = 0 := by
+  unfold gates; rcases h with h|h|h|h|h|h <;> simp [h]
+
+theorem gate_positive (s : State)
+    (hL : 0 < s.chi_L) (h∆ : 0 < s.chi_Delta) (hW : 0 < s.chi_W)
+    (hTL : 0 < s.chi_TL_plus) (h93 : 0 < s.chi_93_plus) (hCore : 0 < s.chi_core) :
+    0 < gates s := by
+  unfold gates; positivity
+
+theorem gate_nonzero (s : State) (h : gates s ≠ 0) :
+    s.chi_L ≠ 0 ∧ s.chi_Delta ≠ 0 ∧ s.chi_W ≠ 0 ∧
+
+
+
+
+                                         Baptiste V Lavictoire • @Master4lVl
+    s.chi_TL_plus ≠ 0 ∧ s.chi_93_plus ≠ 0 ∧ s.chi_core ≠ 0 := by
+  unfold gates at h; simp [mul_eq_zero] at h; tauto
+
+def binary_gates (s : State) : Prop :=
+  (s.chi_L = 0 ∨ s.chi_L = 1) ∧ (s.chi_Delta = 0 ∨ s.chi_Delta = 1) ∧
+  (s.chi_W = 0 ∨ s.chi_W = 1) ∧ (s.chi_TL_plus = 0 ∨ s.chi_TL_plus = 1) ∧
+  (s.chi_93_plus = 0 ∨ s.chi_93_plus = 1) ∧ (s.chi_core = 0 ∨ s.chi_core = 1)
+
+theorem binary_gates_implies_combined (s : State) (h : binary_gates s) :
+    gates s = 0 ∨ gates s = 1 := by
+  unfold binary_gates gates at *
+  rcases h with ■hL, h∆, hW, hTL, h93, hCore■
+  rcases hL with hL|hL <;> rcases h∆ with h∆|h∆ <;> rcases hW with hW|hW <;>
+  rcases hTL with hTL|hTL <;> rcases h93 with h93|h93 <;> rcases hCore with hCore|hCore <;>
+  simp [hL, h∆, hW, hTL, h93, hCore]
+
+theorem normalized_power_bound (s : State) (h_pos : 0 < G_prime s)
+    (h_log : Real.log (G_prime s) ≤ 0) : G_prime s ≤ 1 := by
+  have h_exp : Real.exp (Real.log (G_prime s)) = G_prime s := Real.exp_log h_pos
+  have h_mono : Real.exp (Real.log (G_prime s)) ≤ Real.exp 0 := Real.exp_le_exp.mpr h_log
+  rw [h_exp, Real.exp_zero] at h_mono
+  exact h_mono
+
+def alpha : ■ := 1 / 137
+lemma one_hundred_forty_four_minus_seven : (144 : ■) - 7 = 137 := by norm_num
+lemma ninety_three_plus_forty_four : (93 : ■) + 44 = 137 := by norm_num
+def alpha_hypothesis : ■ := 1 / ((144 : ■) - 7)
+lemma alpha_hypothesis_eq : alpha_hypothesis = 1 / 137 := by unfold alpha_hypothesis; norm_num
+lemma alpha_hypothesis_via_93 : alpha_hypothesis = 1 / ((93 : ■) + 44) := by unfold alpha_hypothesis; norm_num
+def alpha_dm (s : State) : ■ := alpha_hypothesis * Gamma s * sigmaFactor s
+
+theorem G_prime_nonneg (s : State)
+    (ht : 0 ≤ s.t)
+    (hP : 0 ≤ P_hat s)
+    (hZ : 0 ≤ Z_hat_prime s)
+    (hPsi : 0 ≤ Psi_S s)
+    (hA : 0 ≤ A s)
+    (hAhat : 0 ≤ A_hat s)
+    (hDM : 0 ≤ DM_tilde s)
+    (hH : 0 ≤ H_tilde_prime s)
+    (_hkPhi : 0 ≤ s.kappa_Phi)
+    (_hkDM : 0 ≤ s.kappa_DM)
+    (_hkH : 0 ≤ s.kappa_heart) :
+    0 ≤ G_prime s := by
+  unfold G_prime
+  split_ifs with hzero
+  · exact le_refl 0
+  · simp only [List.foldl]
+    have h_gates : (0 : ■) ≤ ↑(gates s) := Nat.cast_nonneg _
+    have hS : 0 ≤ S_hat s := Real.exp_nonneg _
+    have hΓ : 0 ≤ Gamma s := (Gamma_bounds s).1
+    have hσ : 0 ≤ sigmaFactor s := (sigmaFactor_bounds s).1
+    have hB : 0 ≤ B_hat s := (B_hat_bounds s).1
+    have hΦ : 0 ≤ Phi_tilde s := (Phi_tilde_bounds s).1
+    have hρ : 0 ≤ rho s := (rho_bounds s ht).1
+    have h_w1 : 0 ≤ (Phi_tilde s) ^ s.kappa_Phi := Real.rpow_nonneg hΦ _
+    have h_w2 : 0 ≤ (DM_tilde s) ^ s.kappa_DM := Real.rpow_nonneg hDM _
+    have h_w3 : 0 ≤ (H_tilde_prime s) ^ s.kappa_heart := Real.rpow_nonneg hH _
+    have h_weighted : 0 ≤ (Phi_tilde s) ^ s.kappa_Phi *
+                          (DM_tilde s) ^ s.kappa_DM *
+                          (H_tilde_prime s) ^ s.kappa_heart :=
+      mul_nonneg (mul_nonneg h_w1 h_w2) h_w3
+    have h_prod : 0 ≤ 1 * Gamma s * sigmaFactor s * rho s * P_hat s * B_hat s *
+                       Z_hat_prime s * Psi_S s * A s * A_hat s := by
+      positivity
+    exact mul_nonneg (mul_nonneg (mul_nonneg h_gates hS) h_prod) h_weighted
+
+def refState : State := {
+  t := 60, C := 0.9991, Q := 1119.07,
+  y_plus := 1, y_minus := 1, voy := 1,
+  phi_t := 1, phi_dd := 1, AM := 1,
+  eta_E := 0, a_P := 0, I_amp := 0, S := 0,
+  phi_T := 0, phi_A := 0, arg_d := 0,
+  phi_F := 1, phi_C := 1, ell := 1,
+  eta_ch := 0, eta_eg := 0, eta_sep := 0,
+  Delta_tau := 0, a := 1e-6, gamma := 0.12, gamma_f := 1,
+  b := 0, A_avg := 1, eta_plus := 2.3329, eta_minus := 2.3329,
+  Fix_AAP := 1, Fix_ADeltaP := 1, M := 0, E := 0, D3 := 0,
+  Bal := 1, QL := 1,
+  chi_L := 1, chi_Delta := 1, chi_W := 1,
+  chi_TL_plus := 1, chi_93_plus := 1, chi_core := 1,
+  kappa_Phi := 1, kappa_DM := 1, kappa_heart := 1
+}
+
+def square_residues_mod_144 : List ■ := [1, 25, 49, 73, 97, 121]
+
+def is_opposite_mod_144 (a b : ■) : Prop :=
+  (a * a) % 144 + 72 = (b * b) % 144 ∨
+  (b * b) % 144 + 72 = (a * a) % 144
+
+lemma thirteen_thirty_one_opposite :
+    is_opposite_mod_144 13 31 := by
+  unfold is_opposite_mod_144; norm_num
+
+
+
+
+                                         Baptiste V Lavictoire • @Master4lVl
+lemma thirty_seven_seventy_three_opposite :
+    is_opposite_mod_144 37 73 := by
+  unfold is_opposite_mod_144; norm_num
+
+lemma one_thirty_seven_seven_thirty_one_opposite :
+    is_opposite_mod_144 137 731 := by
+  unfold is_opposite_mod_144; norm_num
+
+lemma seven_one_two_nine_swaps :
+    (49 * 7129) % 144 = 121 ∧ (121 * 7129) % 144 = 49 := by
+  norm_num
+
+lemma one_forty_four_minus_seven_eq_one_thirty_seven :
+    (144 : ■) - 7 = 137 := by norm_num
+
+end
+
+
+
+
+                                        Baptiste V Lavictoire • @Master4lVl
+

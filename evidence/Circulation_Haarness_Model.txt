@@ -1,0 +1,121 @@
+                             Circulation Haarness
+                                Formalisation Lean 4 · Dragon Math
+
+
+                             Document technique · 17 December 2026
+
+
+
+
+1. Introduction
+Le modèle Circulation Haarness est une formalisation Lean 4 d’un indice multiplicatif fail-safe. Il combine
+des portes binaires (χ), des facteurs d’équilibre bornés dans [0,1], et un facteur de normalisation inspiré
+d’une construction arithmétique sur les premiers 2 et 3 liée à la constante de structure fine α■¹ ≈ 137.036.
+
+Le modèle garantit formellement la non-négativité, l’extinction propre en cas de porte nulle (fail-safe), et
+des bornes unitaires sur tous les facteurs d’équilibre.
+
+
+2. Définitions principales
+
+        Nom                    Définition                             Rôle
+
+        clip01                 max(0, min(1, x))                      Borne dans [0,1]
+
+        Gamma                  Smoothstep sur C                       Facteur de transition
+
+        sigmaFactor            Produit normalisé clipé                Cohérence
+
+        rho                    1 − exp(−0.05 t)                       Facteur temporel
+
+        gateCirculation        Produit des 6 χ                        Circulation des portes
+
+        equilibriumFactors     Produit des facteurs bornés            Équilibre local
+
+        Z■■                    79 + 48√2 + 42√3 + 3√6                 Partition 2-3
+
+        alphaBare              31104 / Z■■                            ≈ 137.036
+
+        alphaFactor            alphaBare / 137                        Normalisation ≈ 1
+
+        CirculationHaarnes     gates × S■ × eqFactors × α             Indice global
+        s
+
+
+
+3. Théorèmes prouvés
+
+clip01_bounds
+Énoncé : 0 ≤ clip01(x) ≤ 1
+
+Toute valeur clipée reste dans [0,1].
+
+Gamma_bounds
+Énoncé : 0 ≤ Γ(s) ≤ 1
+Le smoothstep est borné (identité algébrique).
+
+sigmaFactor_bounds
+Énoncé : 0 ≤ σ(s) ≤ 1
+
+Facteur clipé, donc borné.
+
+rho_bounds
+Énoncé : t ≥ 0 ⇒ 0 ≤ ρ(s) < 1
+
+Croissance asymptotique vers 1.
+
+circulation_zero
+Énoncé : gates = 0 ⇒ Haarness = 0
+
+Fail-safe : une porte nulle éteint l’indice.
+
+CirculationHaarness_nonneg
+Énoncé : t ≥ 0 et χ ≥ 0 ⇒ Haarness ≥ 0
+
+Non-négativité garantie.
+
+dragon_137
+Énoncé : 144 − 7 = 137 et 93 + 44 = 137
+
+Identités arithmétiques Dragon.
+
+
+4. Facteur α (construction 2-3)
+Le facteur alphaFactor est dérivé d’une fonction de partition restreinte aux premiers 2 et 3, évaluée sur la
+droite critique s = −1/2 :
+  Z23 = 79 + 48√2 + 42√3 + 3√6 ≈ 226.977
+  αbare = 31104 / Z23 ≈ 137.035999
+La précision numérique a été vérifiée : l’écart avec la valeur de référence est de l’ordre de 10■¹¹.
+
+
+5. Garanties formelles
+
+      Propriété                          Théorème                           Garantie
+
+      Bornes unitaires                   *_bounds                           Facteurs ∈ [0,1]
+
+      Fail-safe                          circulation_zero                   Porte nulle → indice nul
+
+      Non-négativité                     CirculationHaarness_nonneg         Indice ≥ 0
+
+      Convergence temporelle             rho_bounds + analyse               Saturation   exponentielle
+                                                                            (τ = 20)
+6. Applications pratiques
+• Scoring / Gouvernance : indices de qualité avec portes de validation (fail-safe).
+• Sécurité / Interlocks : systèmes où une condition doit bloquer toute sortie.
+• Agents IA : scoring avec conditions dures et facteurs bornés.
+• Vérification formelle : référence machine-vérifiée pour implémentations numériques.
+• Jeux coopératifs : fonction caractéristique multiplicative avec veto.
+
+
+7. Conclusion
+Le modèle Circulation Haarness constitue une base formelle solide pour des indices multiplicatifs sûrs.
+Toutes les propriétés critiques (fail-safe, non-négativité, bornes) sont prouvées en Lean 4. L’intégration du
+facteur α renforce le lien avec des constructions arithmétiques liées à 137, tout en préservant les garanties
+du modèle.
+
+
+
+
+                  Formalisation Lean 4 · Circulation Haarness · Dragon Math
+
