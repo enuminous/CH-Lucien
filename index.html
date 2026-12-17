@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Circulation Haarness — a formal fail-safe index, Lean 4 research, reproducibility audit, and proposed quantum correspondence.">
+<title>CH-Lucien | Circulation Haarness</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0d1524;--line:#253650;--text:#edf3ff;--muted:#a8b6cb;--cyan:#7ce4ed;--violet:#b8a2ff;--amber:#ffc875;--green:#8de0b1;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{padding:22px 0;border-bottom:1px solid var(--line);background:#090d18b8;backdrop-filter:blur(12px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.09em;font-size:.86rem}.brand span{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.hero{padding:86px 0 68px;display:grid;grid-template-columns:1.3fr .7fr;gap:46px;align-items:center}.eyebrow{color:var(--cyan);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:18px 0 22px}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{font-size:1.16rem;color:#c5d2e5;max-width:690px}.status{display:inline-flex;align-items:center;gap:9px;border:1px solid #715a35;background:#2a2115;color:var(--amber);padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:750;margin-top:18px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.visual{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#14233a,#0b1220);padding:22px;box-shadow:0 24px 70px #0006}.visual svg{width:100%;height:auto;display:block}.visual small{display:block;text-align:center;color:var(--muted);margin-top:10px;font-size:.75rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:11px 17px;border-radius:10px;border:1px solid #3c5977;font-weight:750;font-size:.9rem}.btn.primary{background:var(--cyan);color:#07131c;border-color:var(--cyan)}.btn.secondary{color:var(--text);background:#101b2d}
+section{padding:58px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 15px}h3{margin:0 0 8px;font-size:1.08rem}.section-intro{color:var(--muted);max-width:760px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(155deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:21px}.card p{margin:0;color:var(--muted);font-size:.94rem}.tag{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);font-weight:800;margin-bottom:10px}
+.math{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#08111f;border:1px solid var(--line);border-radius:12px;padding:17px;overflow:auto;color:#d8eaff;font-size:.95rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list{padding-left:20px;color:var(--muted)}.list li{margin:8px 0}.notice{border-left:3px solid var(--amber);background:#211b13;padding:16px 18px;border-radius:0 12px 12px 0;color:#e9d6b6}.green{color:var(--green)}.amber{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-weight:750}td{color:var(--muted)}
+footer{padding:32px 0 46px;color:var(--muted);font-size:.83rem;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{width:min(var(--max),calc(100% - 28px))}.hero h1{font-size:3rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">DRAGON MATH <span>/ CH-LUCIEN</span></div><nav><a href="#model">Model</a><a href="#formal">Formal results</a><a href="#audit">Audit</a><a href="#quantum">Quantum research</a><a href="#next">Next steps</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow">Formal methods · Lean 4 · Dragon Math</div>
+<h1>Circulation<br><em>Haarness.</em></h1>
+<p class="lead">A multiplicative, fail-safe index built from six gates and bounded factors. This project separates what the current formalization establishes from what remains to be reproduced, derived, or tested.</p>
+<div class="status"><span class="dot"></span> AMBER — documentary audit complete; clean build pending</div>
+<div class="actions"><a class="btn primary" href="#audit">Read the technical audit</a><a class="btn secondary" href="https://github.com/enuminous/CH-Lucien">Repository home ↗</a></div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 440 330" role="img" aria-label="Six-gate multiplicative system converging on a central index">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#7ce4ed"/><stop offset="1" stop-color="#b8a2ff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle cx="220" cy="157" r="108" fill="none" stroke="#263d5a" stroke-width="1.5" stroke-dasharray="4 7"/>
+<g stroke="url(#g)" stroke-width="2" fill="#13253a">
+<path d="M220 157 L220 39"/><path d="M220 157 L322 98"/><path d="M220 157 L322 216"/><path d="M220 157 L220 275"/><path d="M220 157 L118 216"/><path d="M220 157 L118 98"/>
+</g>
+<g fill="#142b43" stroke="#7ce4ed" stroke-width="2" filter="url(#glow)">
+<rect x="188" y="17" width="64" height="40" rx="10"/><rect x="304" y="77" width="64" height="40" rx="10"/><rect x="304" y="197" width="64" height="40" rx="10"/><rect x="188" y="255" width="64" height="40" rx="10"/><rect x="72" y="197" width="64" height="40" rx="10"/><rect x="72" y="77" width="64" height="40" rx="10"/>
+</g>
+<g fill="#eaf8ff" font-size="12" font-weight="700" text-anchor="middle"><text x="220" y="42">χ₁</text><text x="336" y="102">χ₂</text><text x="336" y="222">χ₃</text><text x="220" y="280">χ₄</text><text x="104" y="222">χ₅</text><text x="104" y="102">χ₆</text></g>
+<circle cx="220" cy="157" r="47" fill="#102a3b" stroke="#b8a2ff" stroke-width="2.5" filter="url(#glow)"/><text x="220" y="153" fill="#fff" font-size="18" text-anchor="middle" font-weight="800">H(s)</text><text x="220" y="173" fill="#9edce8" font-size="10" text-anchor="middle">INDEX</text>
+<text x="220" y="321" fill="#90a8c5" font-size="10" text-anchor="middle">ONE ZERO GATE → ZERO OUTPUT</text>
+</svg>
+<small>Conceptual schematic of the six-factor veto product; not a physical system diagram.</small>
+</div>
+</div>
+
+<section id="model">
+<div class="eyebrow">01 / Model</div><h2>One veto can stop the product.</h2>
+<p class="section-intro">The central construction is a multiplicative index. Six gate values are combined with scaling and equilibrium factors. If any gate is zero, the defined output is zero.</p>
+<div class="math">Gχ(s) = χL · χΔ · χW · χTL+ · χ93+ · χcore<br><br>H(s) = 0, if Gχ(s) = 0<br>H(s) = Gχ(s) · Ŝ(s) · E(s) · αfactor, otherwise</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><div class="tag">Gate layer</div><h3>Six multiplicative controls</h3><p>Each gate contributes to a combined product. Binary behavior requires an explicit {0,1} domain; the supplied state structures use real-valued fields.</p></div>
+<div class="card"><div class="tag">Equilibrium layer</div><h3>Clipped factors</h3><p>clip01, smoothstep and related factors are constructed to remain within [0,1]. Their bounds follow from their definitions.</p></div>
+<div class="card"><div class="tag">Scaling layer</div><h3>Exponential factor</h3><p>Ŝ = exp(η+ + η− − 8) is positive but unbounded above. A global upper bound for H is not established.</p></div>
+</div>
+</section>
+
+<section id="formal">
+<div class="eyebrow">02 / Formal results</div><h2>What the supplied Lean statements cover.</h2>
+<p class="section-intro">The submitted PDFs report Lean 4 proofs for algebraic properties of the definitions. The statements are mathematically plausible, but independent reproduction requires canonical source and a pinned toolchain.</p>
+<div class="two">
+<div class="card"><h3 class="green">Supported conditionally</h3><ul class="list"><li>Zero gate product forces zero output.</li><li>Positive gates imply a positive gate product.</li><li>Binary gates produce a binary combined gate.</li><li>Clipped factors lie in [0,1].</li><li>Non-negativity follows under stated sign assumptions.</li></ul></div>
+<div class="card"><h3 class="amber">Not established</h3><ul class="list"><li>Global score bound H ≤ 1.</li><li>Operational fail-closed behavior across a deployed system.</li><li>Physical validity of the state variables.</li><li>A derivation of the fine-structure constant.</li><li>Any quantum-mechanical realization.</li></ul></div>
+</div>
+</section>
+
+<section id="audit">
+<div class="eyebrow">03 / Independent review</div><h2>Audit disposition: AMBER.</h2>
+<p class="section-intro">The documentary and mathematical audit advances the formal fail-safe core to reproducibility and engineering review, while holding the alpha and quantum interpretations as unresolved hypotheses.</p>
+<table><thead><tr><th>Finding</th><th>Assessment</th><th>Required resolution</th></tr></thead><tbody>
+<tr><td>Two Lean listings</td><td class="amber">Version ambiguity</td><td>Identify canonical repositories and immutable commits.</td></tr>
+<tr><td>Lean reproduction</td><td class="amber">Unresolved</td><td>Pin Lean, Mathlib and Lake; provide clean CI receipt.</td></tr>
+<tr><td>Gate domains</td><td>Partial</td><td>Enforce Boolean or finite gate types at input boundaries.</td></tr>
+<tr><td>α construction</td><td class="amber">Numerical correspondence</td><td>Derive coefficients independently; correct precision claim.</td></tr>
+<tr><td>Quantum mapping</td><td class="amber">Not implemented</td><td>Define state space, operations, dynamics and Ω semantics.</td></tr>
+</tbody></table>
+<div class="notice" style="margin-top:20px"><strong>Reproducibility boundary:</strong> the audit package includes readable reconstructions of the PDF code, but they are explicitly not canonical and have not been compiled. No clean Lean build is claimed.</div>
+</section>
+
+<section id="quantum">
+<div class="eyebrow">04 / Research frontier</div><h2>Quantum correspondence is a separate hypothesis.</h2>
+<p class="section-intro">The proposed links to quantum gates, dynamic phase, decoherence, hyperbolic geometry, fine-structure coupling, space groups, anyonic braiding and Ω amplitudes are research questions—not results of the current Lean package.</p>
+<div class="grid">
+<div class="card"><div class="tag">χ controls</div><h3>Authorization ≠ unitary gate</h3><p>A scalar zero map annihilates a state; it is not a reversible quantum gate. χ may instead be explored as an external authorization predicate or a measurement/channel control.</p></div>
+<div class="card"><div class="tag">Time factor</div><h3>Saturation ≠ oscillation</h3><p>ρ(t)=1−e<sup>−0.05t</sup> is monotonic exponential saturation. A Hamiltonian phase or open-system decoherence model needs distinct definitions.</p></div>
+<div class="card"><div class="tag">Ω and geometry</div><h3>Definitions still missing</h3><p>No Hilbert space, Ω amplitude composition, Born rule, braid representation or Poincaré metric is supplied in the audited files.</p></div>
+</div>
+</section>
+
+<section id="next">
+<div class="eyebrow">05 / Next gates</div><h2>What moves the project forward.</h2>
+<ol class="list">
+<li><strong>Canonical source:</strong> obtain the author’s repository, commit SHAs, toolchain and Mathlib lockfile for both model versions.</li>
+<li><strong>Independent build:</strong> compile in a clean environment, inspect theorem axioms, run CI and archive logs.</li>
+<li><strong>Typed semantics:</strong> specify every variable’s domain, units, provenance and missing-data behavior; make hard gates genuinely finite-state.</li>
+<li><strong>Alpha audit:</strong> publish the derivation of Z₂₃ and 31104, reproduce precision at high accuracy, and test alternative constructions.</li>
+<li><strong>Quantum workstream:</strong> define Ω and a state space before proposing physical interpretation; separate unitary evolution from open-system channels.</li>
+</ol>
+<div class="actions"><a class="btn primary" href="https://github.com/enuminous/CH-Lucien">Open CH-Lucien on GitHub ↗</a><a class="btn secondary" href="https://github.com/enuminous/CH-Lucien/blob/main/AUDIT.md">Audit report ↗</a></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap foot"><div><strong>CH-LUCIEN · DRAGON MATH</strong><br>Circulation Haarness · Formal methods and independent review</div><div>Model attribution in supplied source: Baptiste V. Lavictoire · @Master4lVl<br>Audit status reflects the supplied documents, not author endorsement or external certification.</div></div></footer>
+</body>
+</html>
