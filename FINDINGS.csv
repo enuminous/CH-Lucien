@@ -1,0 +1,15 @@
+id,severity,area,finding,disposition,required_action
+CH-001,high,source-control,Two distinct Lean model listings are presented as if one package,UNRESOLVED,Obtain canonical repos and commits and reconcile versions
+CH-002,high,reproducibility,No toolchain lock or clean build receipt in supplied PDFs,UNRESOLVED,Run clean Lean/Mathlib build and archive CI logs
+CH-003,medium,gate-semantics,State stores chi gates as real values while binary behavior is only conditional,PARTIAL,Use Bool/finite gate type or enforce domain at input boundary
+CH-004,medium,score-bounds,S_hat is exponential and unbounded above,NOT BOUNDED,State output semantics and prove intended bounds or document unbounded score
+CH-005,medium,nonnegativity,Global nonnegativity depends on sign assumptions for free factors,CONDITIONAL,Expose and validate all hypotheses
+CH-006,high,alpha,Alpha-like value is numerical correspondence not physical derivation,UNRESOLVED,Derive coefficients independently and compare with CODATA
+CH-007,high,alpha-precision,Claimed ~1e-11 error is unsupported by displayed expression,REQUIRES CORRECTION,Publish exact precision calculation and reference value
+CH-008,medium,time-factor,rho is monotonic exponential saturation not oscillatory damping,CONFIRMED BY FORMULA,Correct interpretation or add distinct oscillatory model
+CH-009,high,quantum,No Hilbert space/unitary/Hamiltonian/channel/Ω amplitude in supplied files,NOT IMPLEMENTED,Separate quantum extension with explicit definitions
+CH-010,medium,proof-script,Short listing appears to place hAlpha after exact closes hEq goal,LIKELY SOURCE ISSUE,Check canonical Lean source and compile
+CH-011,high,proof-script,Long listing uses Nat.cast_nonneg for apparent real-valued gate product,LIKELY TYPE ISSUE,Check canonical source and compile
+CH-012,medium,operational-safety,Theorem-level zero gate does not prove end-to-end fail-closed behavior,NOT ESTABLISHED,Test missing/stale/invalid inputs and downstream enforcement
+CH-013,low,arithmetic,144-7=137 and 93+44=137 are true arithmetic identities,VERIFIED ELEMENTARY,Do not infer physical significance without derivation
+CH-014,medium,domain-semantics,State variables lack units/domain/provenance specification,INCOMPLETE,Publish typed variable dictionary
